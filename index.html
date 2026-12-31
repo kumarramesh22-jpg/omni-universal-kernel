@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMNI-KERNEL v2.0 — Multilingual Universal AI Problem-Solving OS</title>
+  <title>OMNI-KERNEL v2.1 — Multimodal Multilingual AI OS</title>
   <style>
     :root {
       --bg: #050811;
@@ -45,18 +45,25 @@
     .quota-tag { font-size: 0.78rem; color: var(--amber); background: rgba(245, 158, 11, 0.12); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.4); }
     .input-row { display: flex; flex-wrap: wrap; gap: 10px; }
     input[type="text"] {
-      flex: 1; min-width: 240px; background: var(--bg); border: 1px solid #334155; color: var(--text);
+      flex: 1; min-width: 220px; background: var(--bg); border: 1px solid #334155; color: var(--text);
       padding: 14px 16px; border-radius: 10px; font-size: 1rem; outline: none;
     }
     input[type="text"]:focus { border-color: var(--accent); }
     button {
-      padding: 12px 16px; border-radius: 10px; border: 1px solid #334155; background: var(--card);
+      padding: 12px 15px; border-radius: 10px; border: 1px solid #334155; background: var(--card);
       color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: 0.15s;
     }
     button:hover { border-color: var(--accent); }
     button.solve-btn { background: var(--accent); color: #020617; border-color: var(--accent); }
     button.voice-btn { background: var(--purple); border-color: var(--purple); color: #fff; }
+    button.cam-btn { background: #0f766e; border-color: #14b8a6; color: #fff; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .preview-strip {
+      display: none; align-items: center; gap: 12px; margin-top: 12px;
+      background: var(--bg); border: 1px solid #14b8a6; padding: 8px 12px; border-radius: 10px;
+    }
+    .preview-strip.active { display: flex; }
+    .preview-strip img { height: 54px; width: 54px; object-fit: cover; border-radius: 6px; border: 1px solid #334155; }
     .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip {
       background: var(--bg); border: 1px solid var(--border); color: var(--muted);
@@ -92,7 +99,6 @@
     .m-card { background: var(--bg); border: 1px solid var(--border); padding: 10px; border-radius: 8px; text-align: center; }
     .m-val { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
     .m-lbl { font-size: 0.72rem; color: var(--muted); }
-    /* Modal for Pro Monetization */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
       align-items: center; justify-content: center; padding: 16px; z-index: 50;
@@ -111,8 +117,8 @@
 <body>
   <header>
     <div class="logo">
-      <h1>OMNI-KERNEL v2.0 — UNIVERSAL MULTILINGUAL AI OS</h1>
-      <p>Live AI Problem Decomposition • All Languages • Operations Research Execution</p>
+      <h1>OMNI-KERNEL v2.1 — MULTIMODAL AI PROBLEM-SOLVING OS</h1>
+      <p>Text • Voice • Handwritten Paper & Document Vision • All Languages</p>
     </div>
     <div class="header-actions">
       <select id="langSelect" aria-label="Select Language">
@@ -136,13 +142,20 @@
   <div class="container">
     <div class="hero-input">
       <div class="top-bar">
-        <label for="problemInput">SPEAK OR TYPE ANY REAL-WORLD PROBLEM IN YOUR LANGUAGE</label>
+        <label for="problemInput">SPEAK, TYPE, OR UPLOAD HANDWRITTEN PAPER / PHOTO / PDF</label>
         <span class="quota-tag" id="quotaLabel">Free Daily Runs Left: 3 / 3</span>
       </div>
       <div class="input-row">
-        <input type="text" id="problemInput" placeholder="Describe any business, health, study, or life problem..." onkeydown="if(event.key==='Enter') solveProblem()" />
-        <button class="solve-btn" id="solveBtn" onclick="solveProblem()">⚡ Solve & Execute</button>
+        <input type="text" id="problemInput" placeholder="Describe problem or upload photo of handwritten note, bill, or question..." onkeydown="if(event.key==='Enter') solveProblem()" />
+        <input type="file" id="fileInput" accept="image/*,application/pdf" style="display:none" onchange="handleFileSelect(event)" />
+        <button class="cam-btn" onclick="document.getElementById('fileInput').click()">📷 Photo / File</button>
         <button class="voice-btn" onclick="listenVoice()" id="micBtn">🎤 Speak</button>
+        <button class="solve-btn" id="solveBtn" onclick="solveProblem()">⚡ Solve & Execute</button>
+      </div>
+      <div class="preview-strip" id="previewStrip">
+        <img id="previewImg" alt="Uploaded preview" />
+        <div style="flex:1; font-size:0.84rem; color:#cbd5e1;" id="fileNameLabel">Document attached</div>
+        <button onclick="clearAttachment()" style="padding:6px 10px; font-size:0.78rem;">✕ Remove</button>
       </div>
       <div class="presets">
         <span class="chip" onclick="usePreset('My kirana shop is running slowly with low daily profits. Give me a step-by-step turnaround plan.')">🏪 Kirana Shop Profit Turnaround</span>
@@ -157,8 +170,8 @@
         <h2>1. Live Multi-Agent Decomposition & Execution Plan</h2>
         <div class="agent-list" id="agentList">
           <div class="agent-card">
-            <div class="agent-top"><span class="agent-role">LIVE MULTILINGUAL AI KERNEL READY</span><span>ONLINE</span></div>
-            <div class="agent-desc">Select your language above and enter any problem. Autonomous AI agents will analyze your exact situation and build a custom step-by-step solution.</div>
+            <div class="agent-top"><span class="agent-role">MULTIMODAL AI KERNEL READY</span><span>ONLINE</span></div>
+            <div class="agent-desc">Type a question, speak in your language, or upload a photo of handwritten notes, math problems, shop registers, or documents to get an instant execution blueprint.</div>
           </div>
         </div>
 
@@ -192,7 +205,7 @@
   <div class="modal-backdrop" id="proModal">
     <div class="modal">
       <h3>⭐ OMNI-KERNEL Pro Unlimited</h3>
-      <p>Unlock unlimited daily AI problem-solving blueprints across all 12+ languages, instant WhatsApp client reports, and commercial consulting rights.</p>
+      <p>Unlock unlimited daily AI problem-solving blueprints, handwritten paper scanning across all 12+ languages, and commercial consulting rights.</p>
       <div class="upi-box">
         <div style="font-size:0.78rem; color:var(--muted);">Pay ₹99 / Month via Any UPI App</div>
         <div class="upi-id">9963088662@ybl</div>
@@ -209,6 +222,8 @@
     let solvedCount = 0;
     let totalAgents = 0;
     let lastPlanText = '';
+    let attachedBase64 = '';
+    let attachedMime = '';
     const FREE_LIMIT = 3;
 
     function getQuotaState() {
@@ -237,6 +252,34 @@
       }
     }
     updateQuotaUI();
+
+    function handleFileSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      attachedMime = file.type || 'image/jpeg';
+      document.getElementById('fileNameLabel').textContent = `Attached: ${file.name}`;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = reader.result;
+        attachedBase64 = dataUrl.split(',')[1];
+        const img = document.getElementById('previewImg');
+        if (attachedMime.startsWith('image/')) {
+          img.src = dataUrl;
+          img.style.display = 'block';
+        } else {
+          img.style.display = 'none';
+        }
+        document.getElementById('previewStrip').classList.add('active');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearAttachment() {
+      attachedBase64 = '';
+      attachedMime = '';
+      document.getElementById('fileInput').value = '';
+      document.getElementById('previewStrip').classList.remove('active');
+    }
 
     // Neural Graph Animation
     let nodes = [];
@@ -292,7 +335,7 @@
     async function solveProblem() {
       const input = document.getElementById('problemInput');
       const query = input.value.trim();
-      if (!query) return;
+      if (!query && !attachedBase64) return;
 
       const { isPro, used } = getQuotaState();
       if (!isPro && used >= FREE_LIMIT) {
@@ -307,14 +350,14 @@
       const solBox = document.getElementById('solutionBox');
 
       btn.disabled = true;
-      btn.textContent = '⏳ Thinking...';
+      btn.textContent = '⏳ Analyzing...';
       solBox.classList.remove('active');
       initGraph(18);
 
       list.innerHTML = `
         <div class="agent-card">
           <div class="agent-top"><span class="agent-role">ORCHESTRATOR • SPAWNING ${lang.toUpperCase()} AGENTS</span><span>RUNNING...</span></div>
-          <div class="agent-desc">Decomposing "${query}" and computing custom execution steps in ${lang}...</div>
+          <div class="agent-desc">Reading ${attachedBase64 ? 'uploaded image/document + ' : ''}problem context and computing solution in ${lang}...</div>
         </div>
       `;
 
@@ -322,7 +365,12 @@
         const res = await fetch('/api/solve', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ problem: query, language: lang })
+          body: JSON.stringify({
+            problem: query,
+            language: lang,
+            imageBase64: attachedBase64,
+            mimeType: attachedMime
+          })
         });
         const data = await res.json();
 
@@ -340,10 +388,10 @@
         document.getElementById('domainHeading').textContent = `✅ ${data.domain || 'Execution Blueprint'}`;
         document.getElementById('solutionSteps').innerHTML = (data.steps || [])
           .map(s => `<div class="step-item">${s}</div>`).join('');
-        document.getElementById('impactBox').textContent = `📈 Expected Impact: ${data.expectedImpact || ''}`;
+        document.getElementById('impactBox').textContent = `📈 Outcome: ${data.expectedImpact || ''}`;
         solBox.classList.add('active');
 
-        lastPlanText = `OMNI-KERNEL SOLUTION (${lang})\nProblem: ${query}\n\n${(data.steps || []).join('\n')}\n\n${data.expectedImpact || ''}`;
+        lastPlanText = `OMNI-KERNEL SOLUTION (${lang})\n${query ? 'Problem: ' + query + '\n' : ''}\n${(data.steps || []).join('\n')}\n\n${data.expectedImpact || ''}`;
 
         solvedCount++;
         totalAgents += (data.agents || []).length;
@@ -374,7 +422,8 @@
 
     function shareWhatsApp() {
       if (!lastPlanText) return;
-      const url = `https://wa.me{encodeURIComponent(lastPlanText + '\n\nGenerated via OMNI-KERNEL OS')}`;
+      const waHost = 'wa.me';
+      const url = 'https://' + waHost + '/?text=' + encodeURIComponent(lastPlanText + '\n\nGenerated via OMNI-KERNEL OS');
       window.open(url, '_blank');
     }
 
@@ -390,7 +439,7 @@
     function listenVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        alert('Voice input works in Chrome/Edge browsers. You can also type in any language.');
+        alert('Voice input works in Chrome/Edge browsers. You can also type or upload a photo.');
         return;
       }
       const sel = document.getElementById('langSelect');
