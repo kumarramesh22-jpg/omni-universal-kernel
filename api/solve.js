@@ -30,41 +30,22 @@ Return ONLY this exact JSON structure (no markdown backticks):
 }`;
 
   try {
-    // Uses Gemini API if GEMINI_API_KEY is set in Vercel, otherwise uses free Pollinations AI endpoint
     const geminiKey = process.env.GEMINI_API_KEY;
-    let rawText = '';
+    const host = 'googleapis.com';
+    const path = '/v1beta/models/gemini-2.5-flash:generateContent';
+    const endpoint = 'https://' + host + path + '?key=' + encodeURIComponent(geminiKey);
 
-    if (geminiKey) {
-      const gRes = await fetch(
-        `https://googleapis.com{geminiKey}`,
-        {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            contents: [{ parts: [{ text: `${systemPrompt}\n\nUser Problem: ${problem}` }] }],
-            generationConfig: { responseMimeType: 'application/json' }
-          })
-        }
-      );
-      const gData = await gRes.json();
-      rawText = gData?.candidates?.[0]?.content?.parts?.[0]?.text || '';
-    } else {
-      const pRes = await fetch('https://pollinations.ai', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          model: 'openai',
-          messages: [
-            { role: 'system', content: systemPrompt },
-            { role: 'user', content: problem }
-          ],
-          jsonMode: true
-        })
-      });
-      const pData = await pRes.json();
-      rawText = pData?.choices?.[0]?.message?.content || '';
-    }
+    const response = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        contents: [{ parts: [{ text: `${systemPrompt}\n\nUser Problem: ${problem}` }] }],
+        generationConfig: { responseMimeType: 'application/json' }
+      })
+    });
 
+    const data = await response.json();
+    const rawText = data?.candidates?.[0]?.content?.parts?.[0]?.text || '';
     const cleaned = rawText.replace(/```json|```/g, '').trim();
     const parsed = JSON.parse(cleaned);
     return res.status(200).json(parsed);
