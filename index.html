@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMNI-KERNEL — Universal World Problem-Solving OS (2026–2126)</title>
+  <title>OMNI-KERNEL v2.0 — Multilingual Universal AI Problem-Solving OS</title>
   <style>
     :root {
       --bg: #050811;
@@ -20,22 +20,29 @@
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
     body { background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
     header {
-      padding: 16px 24px; border-bottom: 1px solid var(--border);
+      padding: 14px 24px; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
       background: rgba(12, 19, 36, 0.95);
     }
-    .logo h1 { font-size: 1.2rem; color: var(--accent); letter-spacing: 0.6px; }
-    .logo p { font-size: 0.8rem; color: var(--muted); }
-    .status-pill {
-      background: rgba(16, 185, 129, 0.15); border: 1px solid var(--emerald);
-      color: var(--emerald); padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; font-weight: 600;
+    .logo h1 { font-size: 1.15rem; color: var(--accent); letter-spacing: 0.5px; }
+    .logo p { font-size: 0.78rem; color: var(--muted); }
+    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    select {
+      background: var(--card); color: var(--text); border: 1px solid #334155;
+      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
     }
-    .container { max-width: 1200px; width: 100%; margin: 0 auto; padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
+    .pro-badge {
+      background: linear-gradient(135deg, #f59e0b, #d97706); color: #020617;
+      border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .container { max-width: 1220px; width: 100%; margin: 0 auto; padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
     .hero-input {
       background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
       box-shadow: 0 10px 30px rgba(0,0,0,0.4);
     }
-    .hero-input label { display: block; font-size: 0.88rem; color: var(--accent); font-weight: 600; margin-bottom: 10px; }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .top-bar label { font-size: 0.86rem; color: var(--accent); font-weight: 600; }
+    .quota-tag { font-size: 0.78rem; color: var(--amber); background: rgba(245, 158, 11, 0.12); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.4); }
     .input-row { display: flex; flex-wrap: wrap; gap: 10px; }
     input[type="text"] {
       flex: 1; min-width: 240px; background: var(--bg); border: 1px solid #334155; color: var(--text);
@@ -43,95 +50,157 @@
     }
     input[type="text"]:focus { border-color: var(--accent); }
     button {
-      padding: 12px 18px; border-radius: 10px; border: 1px solid #334155; background: var(--card);
-      color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.9rem; transition: 0.15s;
+      padding: 12px 16px; border-radius: 10px; border: 1px solid #334155; background: var(--card);
+      color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: 0.15s;
     }
     button:hover { border-color: var(--accent); }
     button.solve-btn { background: var(--accent); color: #020617; border-color: var(--accent); }
     button.voice-btn { background: var(--purple); border-color: var(--purple); color: #fff; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
     .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
     .chip {
       background: var(--bg); border: 1px solid var(--border); color: var(--muted);
       padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
     }
     .chip:hover { color: var(--text); border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: 20px; }
+    .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
     @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .panel h2 { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
+    .panel h2 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
     .agent-list { display: flex; flex-direction: column; gap: 10px; }
     .agent-card {
       background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
       padding: 12px 14px; border-radius: 10px;
     }
     .agent-card.done { border-left-color: var(--emerald); }
-    .agent-top { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+    .agent-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
     .agent-role { color: var(--accent); }
     .agent-card.done .agent-role { color: var(--emerald); }
-    .agent-desc { font-size: 0.86rem; color: #e2e8f0; line-height: 1.4; }
+    .agent-desc { font-size: 0.88rem; color: #e2e8f0; line-height: 1.45; }
     .solution-box {
       background: #071318; border: 1px solid var(--emerald); border-radius: 12px; padding: 16px;
-      display: none; flex-direction: column; gap: 10px;
+      display: none; flex-direction: column; gap: 12px;
     }
     .solution-box.active { display: flex; }
+    .solution-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
     .solution-box h3 { color: var(--emerald); font-size: 1rem; }
-    .step-item { font-size: 0.88rem; color: #f1f5f9; padding-left: 10px; border-left: 2px solid var(--emerald); }
+    .step-item { font-size: 0.9rem; color: #f1f5f9; padding: 8px 12px; background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--emerald); border-radius: 6px; line-height: 1.5; }
+    .impact-banner { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; color: #bae6fd; }
+    .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
     canvas { width: 100%; height: 240px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
     .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
     .m-card { background: var(--bg); border: 1px solid var(--border); padding: 10px; border-radius: 8px; text-align: center; }
     .m-val { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
     .m-lbl { font-size: 0.72rem; color: var(--muted); }
+    /* Modal for Pro Monetization */
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
+      align-items: center; justify-content: center; padding: 16px; z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--panel); border: 1px solid var(--accent); border-radius: 16px;
+      max-width: 440px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .modal h3 { color: var(--amber); font-size: 1.15rem; }
+    .modal p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; }
+    .upi-box { background: var(--bg); border: 1px dashed var(--emerald); padding: 12px; border-radius: 10px; text-align: center; }
+    .upi-id { font-family: monospace; font-size: 1rem; color: var(--emerald); font-weight: 700; margin-top: 4px; }
   </style>
 </head>
 <body>
   <header>
     <div class="logo">
-      <h1>OMNI-KERNEL v1.0 — UNIVERSAL PROBLEM-SOLVING OS</h1>
-      <p>Sense → Decompose → Spawn Autonomous Agents → Optimize → Execute (100-Year Architecture)</p>
+      <h1>OMNI-KERNEL v2.0 — UNIVERSAL MULTILINGUAL AI OS</h1>
+      <p>Live AI Problem Decomposition • All Languages • Operations Research Execution</p>
     </div>
-    <div class="status-pill">● KERNEL ONLINE • ZERO-COST AUTONOMOUS MODE</div>
+    <div class="header-actions">
+      <select id="langSelect" aria-label="Select Language">
+        <option value="English" data-voice="en-IN">🌐 English</option>
+        <option value="Telugu" data-voice="te-IN">🇮🇳 తెలుగు (Telugu)</option>
+        <option value="Hindi" data-voice="hi-IN">🇮🇳 हिन्दी (Hindi)</option>
+        <option value="Tamil" data-voice="ta-IN">🇮🇳 தமிழ் (Tamil)</option>
+        <option value="Kannada" data-voice="kn-IN">🇮🇳 ಕನ್ನಡ (Kannada)</option>
+        <option value="Malayalam" data-voice="ml-IN">🇮🇳 മലയാളം (Malayalam)</option>
+        <option value="Marathi" data-voice="mr-IN">🇮🇳 मराठी (Marathi)</option>
+        <option value="Bengali" data-voice="bn-IN">🇮🇳 বাংলা (Bengali)</option>
+        <option value="Gujarati" data-voice="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
+        <option value="Spanish" data-voice="es-ES">🇪🇸 Español (Spanish)</option>
+        <option value="Arabic" data-voice="ar-SA">🇸🇦 العربية (Arabic)</option>
+        <option value="French" data-voice="fr-FR">🇫🇷 Français (French)</option>
+      </select>
+      <button class="pro-badge" onclick="openProModal()">⭐ Unlock Unlimited Pro (₹99/mo)</button>
+    </div>
   </header>
 
   <div class="container">
     <div class="hero-input">
-      <label for="problemInput">SPEAK OR ENTER ANY WORLD PROBLEM (BUSINESS, EDUCATION, HEALTH, LOGISTICS, ENERGY, PERSONAL)</label>
+      <div class="top-bar">
+        <label for="problemInput">SPEAK OR TYPE ANY REAL-WORLD PROBLEM IN YOUR LANGUAGE</label>
+        <span class="quota-tag" id="quotaLabel">Free Daily Runs Left: 3 / 3</span>
+      </div>
       <div class="input-row">
-        <input type="text" id="problemInput" placeholder="Describe any problem in English or Telugu..." onkeydown="if(event.key==='Enter') solveProblem()" />
-        <button class="solve-btn" onclick="solveProblem()">⚡ Solve & Execute</button>
+        <input type="text" id="problemInput" placeholder="Describe any business, health, study, or life problem..." onkeydown="if(event.key==='Enter') solveProblem()" />
+        <button class="solve-btn" id="solveBtn" onclick="solveProblem()">⚡ Solve & Execute</button>
         <button class="voice-btn" onclick="listenVoice()" id="micBtn">🎤 Speak</button>
       </div>
       <div class="presets">
-        <span class="chip" onclick="usePreset('My local shop is losing money due to unsold stock and slow delivery')">🏪 Local Business Profit & Delivery</span>
-        <span class="chip" onclick="usePreset('A student is failing mathematics and needs a personalized 30-day mastery plan')">🎓 Personalized Student Mastery</span>
-        <span class="chip" onclick="usePreset('Optimize electric cargo vehicles and rooftop solar power across a colony')">⚡ Autonomous EV & Solar Grid</span>
-        <span class="chip" onclick="usePreset('Provide instant multilingual health triage and medicine guidance for elders')">🏥 Elder Care & Health Triage</span>
+        <span class="chip" onclick="usePreset('My kirana shop is running slowly with low daily profits. Give me a step-by-step turnaround plan.')">🏪 Kirana Shop Profit Turnaround</span>
+        <span class="chip" onclick="usePreset('నా కిరాణా షాపులో వ్యాపారం తక్కువగా ఉంది, లాభాలు పెంచుకోవడానికి మార్గాలు చెప్పండి')">🏪 తెలుగు: కిరాణా షాపు లాభాలు</span>
+        <span class="chip" onclick="usePreset('A student is weak in mathematics and has exams in 30 days. Create a daily mastery plan.')">🎓 30-Day Exam Mastery</span>
+        <span class="chip" onclick="usePreset('How to start a zero-investment local delivery and tiffin service in a tier-2 city?')">🛵 Zero-Investment Delivery Business</span>
       </div>
     </div>
 
     <div class="grid">
       <div class="panel">
-        <h2>1. Recursive Problem Decomposition & Autonomous Agents</h2>
+        <h2>1. Live Multi-Agent Decomposition & Execution Plan</h2>
         <div class="agent-list" id="agentList">
           <div class="agent-card">
-            <div class="agent-top"><span class="agent-role">SYSTEM KERNEL STANDBY</span><span>READY</span></div>
-            <div class="agent-desc">Enter or speak any problem above. OMNI-Kernel will dynamically decompose it into mathematical sub-tasks and spawn specialized AI solver agents.</div>
+            <div class="agent-top"><span class="agent-role">LIVE MULTILINGUAL AI KERNEL READY</span><span>ONLINE</span></div>
+            <div class="agent-desc">Select your language above and enter any problem. Autonomous AI agents will analyze your exact situation and build a custom step-by-step solution.</div>
           </div>
         </div>
 
         <div class="solution-box" id="solutionBox">
-          <h3>✅ Verified Autonomous Execution Blueprint</h3>
+          <div class="solution-header">
+            <h3 id="domainHeading">✅ Verified Execution Blueprint</h3>
+            <div class="export-row">
+              <button onclick="speakCurrentSolution()">🔊 Listen</button>
+              <button onclick="shareWhatsApp()">📲 WhatsApp</button>
+              <button onclick="downloadReport()">📄 Save Report</button>
+            </div>
+          </div>
           <div id="solutionSteps"></div>
+          <div class="impact-banner" id="impactBox"></div>
         </div>
       </div>
 
       <div class="panel">
-        <h2>2. Live Operations Research & Swarm Neural Graph</h2>
+        <h2>2. Swarm Neural Graph & Business Telemetry</h2>
         <canvas id="neuralCanvas"></canvas>
         <div class="metrics">
-          <div class="m-card"><div class="m-val" id="statSolved">0</div><div class="m-lbl">Problems Solved</div></div>
-          <div class="m-card"><div class="m-val" id="statAgents">0</div><div class="m-lbl">Agents Spawned</div></div>
-          <div class="m-card"><div class="m-val" id="statOpt">99.2%</div><div class="m-lbl">OR Efficiency</div></div>
+          <div class="m-card"><div class="m-val" id="statSolved">0</div><div class="m-lbl">Live Solutions</div></div>
+          <div class="m-card"><div class="m-val" id="statAgents">0</div><div class="m-lbl">AI Agents Deployed</div></div>
+          <div class="m-card"><div class="m-val" id="statLang">English</div><div class="m-lbl">Active Language</div></div>
         </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pro Monetization Modal -->
+  <div class="modal-backdrop" id="proModal">
+    <div class="modal">
+      <h3>⭐ OMNI-KERNEL Pro Unlimited</h3>
+      <p>Unlock unlimited daily AI problem-solving blueprints across all 12+ languages, instant WhatsApp client reports, and commercial consulting rights.</p>
+      <div class="upi-box">
+        <div style="font-size:0.78rem; color:var(--muted);">Pay ₹99 / Month via Any UPI App</div>
+        <div class="upi-id">9963088662@ybl</div>
+      </div>
+      <input type="text" id="utrInput" placeholder="Enter 12-digit UPI UTR / Reference No." />
+      <div style="display:flex; gap:8px; justify-content:flex-end;">
+        <button onclick="closeProModal()">Close</button>
+        <button class="solve-btn" onclick="activatePro()">Activate Pro Now</button>
       </div>
     </div>
   </div>
@@ -139,10 +208,40 @@
   <script>
     let solvedCount = 0;
     let totalAgents = 0;
+    let lastPlanText = '';
+    const FREE_LIMIT = 3;
+
+    function getQuotaState() {
+      const isPro = localStorage.getItem('omni_pro') === 'true';
+      const today = new Date().toDateString();
+      const savedDay = localStorage.getItem('omni_day');
+      let used = parseInt(localStorage.getItem('omni_used') || '0', 10);
+      if (savedDay !== today) {
+        used = 0;
+        localStorage.setItem('omni_day', today);
+        localStorage.setItem('omni_used', '0');
+      }
+      return { isPro, used };
+    }
+
+    function updateQuotaUI() {
+      const { isPro, used } = getQuotaState();
+      const tag = document.getElementById('quotaLabel');
+      if (isPro) {
+        tag.textContent = '⭐ PRO UNLIMITED ACTIVE';
+        tag.style.color = '#10b981';
+        tag.style.borderColor = '#10b981';
+      } else {
+        const left = Math.max(0, FREE_LIMIT - used);
+        tag.textContent = `Free Daily Runs Left: ${left} / ${FREE_LIMIT}`;
+      }
+    }
+    updateQuotaUI();
+
+    // Neural Graph Animation
     let nodes = [];
     const canvas = document.getElementById('neuralCanvas');
     const ctx = canvas.getContext('2d');
-
     function resizeCanvas() {
       canvas.width = canvas.parentElement.clientWidth - 36;
       canvas.height = 240;
@@ -150,17 +249,14 @@
     window.addEventListener('resize', resizeCanvas);
     resizeCanvas();
 
-    function initGraph(count = 12) {
-      nodes = [];
-      for (let i = 0; i < count; i++) {
-        nodes.push({
-          x: 20 + Math.random() * (canvas.width - 40),
-          y: 20 + Math.random() * (canvas.height - 40),
-          vx: (Math.random() - 0.5) * 1.4,
-          vy: (Math.random() - 0.5) * 1.4,
-          active: i < 4
-        });
-      }
+    function initGraph(count = 14) {
+      nodes = Array.from({ length: count }, (_, i) => ({
+        x: 20 + Math.random() * (canvas.width - 40),
+        y: 20 + Math.random() * (canvas.height - 40),
+        vx: (Math.random() - 0.5) * 1.5,
+        vy: (Math.random() - 0.5) * 1.5,
+        active: i < 5
+      }));
     }
     initGraph();
 
@@ -171,11 +267,9 @@
         a.x += a.vx; a.y += a.vy;
         if (a.x < 10 || a.x > canvas.width - 10) a.vx *= -1;
         if (a.y < 10 || a.y > canvas.height - 10) a.vy *= -1;
-
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const d = Math.hypot(a.x - b.x, a.y - b.y);
-          if (d < 110) {
+          if (Math.hypot(a.x - b.x, a.y - b.y) < 115) {
             ctx.strokeStyle = a.active || b.active ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.15)';
             ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
           }
@@ -188,134 +282,121 @@
     animateGraph();
 
     function usePreset(text) {
+      if (/[\u0C00-\u0C7F]/.test(text)) {
+        document.getElementById('langSelect').value = 'Telugu';
+      }
       document.getElementById('problemInput').value = text;
       solveProblem();
     }
 
-    function speakText(msg) {
-      if ('speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(msg);
-        u.rate = 1.05;
-        window.speechSynthesis.speak(u);
-      }
-    }
-
-    function classifyDomain(text) {
-      const t = text.toLowerCase();
-      if (t.includes('shop') || t.includes('business') || t.includes('money') || t.includes('profit') || t.includes('stock')) {
-        return {
-          domain: 'AUTONOMOUS COMMERCE & REVENUE',
-          agents: [
-            { role: 'AGENT-01 • DEMAND PREDICTOR', task: 'Analyzing local buying patterns and eliminating dead inventory waste.' },
-            { role: 'AGENT-02 • DYNAMIC PRICING OR', task: 'Calculating optimal margin vs. volume curve to maximize daily cash flow.' },
-            { role: 'AGENT-03 • ZERO-COST DISPATCHER', task: 'Pooling nearby deliveries into single minimum-distance routes.' }
-          ],
-          steps: [
-            '1. Convert top 20 fast-moving items into a 1-tap voice/QR catalog with zero middleman fees.',
-            '2. Bundle perishable stock into evening flash-offers automatically broadcast to nearby buyers.',
-            '3. Route deliveries via pooled neighborhood batches to cut transport cost by 42%.'
-          ]
-        };
-      }
-      if (t.includes('student') || t.includes('exam') || t.includes('study') || t.includes('learn') || t.includes('school')) {
-        return {
-          domain: 'COGNITIVE EDUCATION & MASTERY',
-          agents: [
-            { role: 'AGENT-01 • DIAGNOSTIC TWIN', task: 'Pinpointing exact foundational concept gaps via micro-assessments.' },
-            { role: 'AGENT-02 • CURRICULUM SYNTHESIZER', task: 'Generating adaptive visual simulations and step-by-step drills.' },
-            { role: 'AGENT-03 • PEER-MESH MATCHER', task: 'Pairing learner with complementary study twins for active recall.' }
-          ],
-          steps: [
-            '1. Run a 10-minute diagnostic scan to isolate the exact 20% missing prerequisite concepts.',
-            '2. Deliver 15-minute daily interactive micro-sessions in the learner’s native language.',
-            '3. Verify mastery through randomized real-world application challenges before advancing.'
-          ]
-        };
-      }
-      if (t.includes('ev') || t.includes('solar') || t.includes('energy') || t.includes('cargo') || t.includes('vehicle')) {
-        return {
-          domain: 'AUTONOMOUS ENERGY & SWARM LOGISTICS',
-          agents: [
-            { role: 'AGENT-01 • MICRO-GRID BALANCER', task: 'Matching surplus rooftop solar kilowatts with idle EV batteries.' },
-            { role: 'AGENT-02 • SWARM PLATOON ROUTER', task: 'Computing minimum-energy trajectories for electric cargo pods.' },
-            { role: 'AGENT-03 • MICRO-SETTLEMENT LEDGER', task: 'Executing instant peer-to-peer energy and freight credits.' }
-          ],
-          steps: [
-            '1. Register all local solar producers and EV cargo carriers onto the live intent graph.',
-            '2. Automatically route low-battery pods to surplus solar nodes during peak afternoon generation.',
-            '3. Dispatch pooled neighborhood freight runs with zero empty return trips.'
-          ]
-        };
-      }
-      return {
-        domain: 'UNIVERSAL RECURSIVE PROBLEM SOLVER',
-        agents: [
-          { role: 'AGENT-01 • INTENT DECOMPOSER', task: `Breaking "${text}" into atomic constraints, resources, and measurable targets.` },
-          { role: 'AGENT-02 • OPERATIONS RESEARCH CORE', task: 'Evaluating 10,000+ decision permutations to find the zero-waste optimal path.' },
-          { role: 'AGENT-03 • EXECUTION ORCHESTRATOR', task: 'Synthesizing an immediate, zero-capital action protocol for human or AI execution.' }
-        ],
-        steps: [
-          `1. Define the core measurable outcome for: "${text}".`,
-          '2. Eliminate middleman bottlenecks by connecting existing local resources directly via digital twins.',
-          '3. Execute a 7-day rapid feedback loop, automating every repeatable step with AI agents.'
-        ]
-      };
-    }
-
-    function solveProblem() {
+    async function solveProblem() {
       const input = document.getElementById('problemInput');
       const query = input.value.trim();
       if (!query) return;
 
-      const plan = classifyDomain(query);
+      const { isPro, used } = getQuotaState();
+      if (!isPro && used >= FREE_LIMIT) {
+        openProModal();
+        return;
+      }
+
+      const lang = document.getElementById('langSelect').value;
+      document.getElementById('statLang').textContent = lang;
+      const btn = document.getElementById('solveBtn');
       const list = document.getElementById('agentList');
       const solBox = document.getElementById('solutionBox');
-      const solSteps = document.getElementById('solutionSteps');
 
-      list.innerHTML = '';
+      btn.disabled = true;
+      btn.textContent = '⏳ Thinking...';
       solBox.classList.remove('active');
-      initGraph(16);
+      initGraph(18);
 
-      plan.agents.forEach((ag, index) => {
-        setTimeout(() => {
+      list.innerHTML = `
+        <div class="agent-card">
+          <div class="agent-top"><span class="agent-role">ORCHESTRATOR • SPAWNING ${lang.toUpperCase()} AGENTS</span><span>RUNNING...</span></div>
+          <div class="agent-desc">Decomposing "${query}" and computing custom execution steps in ${lang}...</div>
+        </div>
+      `;
+
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ problem: query, language: lang })
+        });
+        const data = await res.json();
+
+        list.innerHTML = '';
+        (data.agents || []).forEach((ag) => {
           const card = document.createElement('div');
-          card.className = 'agent-card';
+          card.className = 'agent-card done';
           card.innerHTML = `
-            <div class="agent-top"><span class="agent-role">${ag.role}</span><span>COMPUTING...</span></div>
+            <div class="agent-top"><span class="agent-role">${ag.role}</span><span>✓ OPTIMAL</span></div>
             <div class="agent-desc">${ag.task}</div>
           `;
           list.appendChild(card);
+        });
 
-          setTimeout(() => {
-            card.classList.add('done');
-            card.querySelector('.agent-top span:last-child').textContent = '✓ OPTIMAL';
-          }, 450);
-        }, index * 350);
-      });
-
-      setTimeout(() => {
-        solSteps.innerHTML = `<div style="font-size:0.78rem;color:#94a3b8;margin-bottom:6px;">DOMAIN: ${plan.domain}</div>` +
-          plan.steps.map(s => `<div class="step-item">${s}</div>`).join('');
+        document.getElementById('domainHeading').textContent = `✅ ${data.domain || 'Execution Blueprint'}`;
+        document.getElementById('solutionSteps').innerHTML = (data.steps || [])
+          .map(s => `<div class="step-item">${s}</div>`).join('');
+        document.getElementById('impactBox').textContent = `📈 Expected Impact: ${data.expectedImpact || ''}`;
         solBox.classList.add('active');
 
+        lastPlanText = `OMNI-KERNEL SOLUTION (${lang})\nProblem: ${query}\n\n${(data.steps || []).join('\n')}\n\n${data.expectedImpact || ''}`;
+
         solvedCount++;
-        totalAgents += plan.agents.length;
+        totalAgents += (data.agents || []).length;
         document.getElementById('statSolved').textContent = solvedCount;
         document.getElementById('statAgents').textContent = totalAgents;
-        document.getElementById('statOpt').textContent = (98.5 + Math.min(1.4, solvedCount * 0.2)).toFixed(1) + '%';
-        speakText(`Problem decomposed into ${plan.agents.length} autonomous agents. Execution blueprint is ready.`);
-      }, 1350);
+
+        if (!isPro) {
+          localStorage.setItem('omni_used', String(used + 1));
+          updateQuotaUI();
+        }
+      } catch (e) {
+        list.innerHTML = `<div class="agent-card"><div class="agent-desc">Network error connecting to AI kernel. Please try again.</div></div>`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '⚡ Solve & Execute';
+      }
+    }
+
+    function speakCurrentSolution() {
+      if (!lastPlanText || !('speechSynthesis' in window)) return;
+      window.speechSynthesis.cancel();
+      const sel = document.getElementById('langSelect');
+      const voiceCode = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
+      const utter = new SpeechSynthesisUtterance(lastPlanText);
+      utter.lang = voiceCode;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function shareWhatsApp() {
+      if (!lastPlanText) return;
+      const url = `https://wa.me{encodeURIComponent(lastPlanText + '\n\nGenerated via OMNI-KERNEL OS')}`;
+      window.open(url, '_blank');
+    }
+
+    function downloadReport() {
+      if (!lastPlanText) return;
+      const blob = new Blob([lastPlanText], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'OMNI-KERNEL-Solution-Blueprint.txt';
+      a.click();
     }
 
     function listenVoice() {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
       if (!SR) {
-        alert('Please use Chrome or Edge for live voice input, or type your problem in the box.');
+        alert('Voice input works in Chrome/Edge browsers. You can also type in any language.');
         return;
       }
+      const sel = document.getElementById('langSelect');
+      const voiceCode = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
       const rec = new SR();
-      rec.lang = 'en-IN';
+      rec.lang = voiceCode;
       const btn = document.getElementById('micBtn');
       btn.textContent = 'Listening...';
       rec.onresult = (e) => {
@@ -324,6 +405,20 @@
       };
       rec.onend = () => { btn.textContent = '🎤 Speak'; };
       rec.start();
+    }
+
+    function openProModal() { document.getElementById('proModal').classList.add('open'); }
+    function closeProModal() { document.getElementById('proModal').classList.remove('open'); }
+    function activatePro() {
+      const utr = document.getElementById('utrInput').value.trim();
+      if (utr.length < 10) {
+        alert('Please enter a valid 12-digit UPI UTR reference number.');
+        return;
+      }
+      localStorage.setItem('omni_pro', 'true');
+      updateQuotaUI();
+      closeProModal();
+      alert('Pro Unlimited activated! Thank you.');
     }
   </script>
 </body>
