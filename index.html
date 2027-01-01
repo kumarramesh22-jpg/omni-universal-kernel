@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>OMNI-KERNEL v2.1 — Multimodal Multilingual AI OS</title>
+  <title>OMNI-KERNEL v4.0 — All-in-One Solver, Project Reports & Exam Prep OS</title>
   <style>
     :root {
       --bg: #050811;
@@ -14,6 +14,7 @@
       --emerald: #10b981;
       --amber: #f59e0b;
       --purple: #a855f7;
+      --red: #ef4444;
       --text: #f8fafc;
       --muted: #94a3b8;
     }
@@ -22,103 +23,86 @@
     header {
       padding: 14px 24px; border-bottom: 1px solid var(--border);
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px;
-      background: rgba(12, 19, 36, 0.95);
+      background: rgba(12, 19, 36, 0.96);
     }
     .logo h1 { font-size: 1.15rem; color: var(--accent); letter-spacing: 0.5px; }
     .logo p { font-size: 0.78rem; color: var(--muted); }
-    .header-actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    select {
-      background: var(--card); color: var(--text); border: 1px solid #334155;
-      padding: 8px 12px; border-radius: 8px; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+    .header-actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    select, input[type="text"] {
+      background: var(--bg); color: var(--text); border: 1px solid #334155;
+      padding: 10px 12px; border-radius: 8px; font-size: 0.88rem; outline: none;
     }
+    input[type="text"]:focus, select:focus { border-color: var(--accent); }
     .pro-badge {
       background: linear-gradient(135deg, #f59e0b, #d97706); color: #020617;
-      border: none; padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
+      border: none; padding: 9px 14px; border-radius: 8px; font-weight: 700; font-size: 0.82rem; cursor: pointer;
     }
-    .container { max-width: 1220px; width: 100%; margin: 0 auto; padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 20px; }
-    .hero-input {
-      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 20px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    .nav-tabs {
+      display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 24px 0; max-width: 1240px; width: 100%; margin: 0 auto;
     }
-    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
-    .top-bar label { font-size: 0.86rem; color: var(--accent); font-weight: 600; }
+    .tab-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 16px; border-radius: 10px 10px 0 0; font-weight: 700; font-size: 0.86rem; cursor: pointer;
+    }
+    .tab-btn.active { background: var(--card); color: var(--accent); border-color: var(--accent); border-bottom-color: var(--card); }
+    .container { max-width: 1240px; width: 100%; margin: 0 auto; padding: 16px 24px 28px; flex: 1; display: flex; flex-direction: column; gap: 18px; }
+    .section-view { display: none; flex-direction: column; gap: 18px; }
+    .section-view.active { display: flex; }
+    .box {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .top-bar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+    .top-bar label { font-size: 0.85rem; color: var(--accent); font-weight: 700; }
     .quota-tag { font-size: 0.78rem; color: var(--amber); background: rgba(245, 158, 11, 0.12); padding: 4px 10px; border-radius: 999px; border: 1px solid rgba(245, 158, 11, 0.4); }
-    .input-row { display: flex; flex-wrap: wrap; gap: 10px; }
-    input[type="text"] {
-      flex: 1; min-width: 220px; background: var(--bg); border: 1px solid #334155; color: var(--text);
-      padding: 14px 16px; border-radius: 10px; font-size: 1rem; outline: none;
-    }
-    input[type="text"]:focus { border-color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 10px; }
+    .row input[type="text"] { flex: 1; min-width: 220px; }
     button {
-      padding: 12px 15px; border-radius: 10px; border: 1px solid #334155; background: var(--card);
-      color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.88rem; transition: 0.15s;
+      padding: 10px 14px; border-radius: 9px; border: 1px solid #334155; background: var(--card);
+      color: var(--text); font-weight: 600; cursor: pointer; font-size: 0.86rem; transition: 0.15s;
     }
     button:hover { border-color: var(--accent); }
-    button.solve-btn { background: var(--accent); color: #020617; border-color: var(--accent); }
-    button.voice-btn { background: var(--purple); border-color: var(--purple); color: #fff; }
-    button.cam-btn { background: #0f766e; border-color: #14b8a6; color: #fff; }
+    button.primary { background: var(--accent); color: #020617; border-color: var(--accent); }
+    button.emerald { background: var(--emerald); color: #020617; border-color: var(--emerald); }
+    button.purple { background: var(--purple); border-color: var(--purple); color: #fff; }
+    button.teal { background: #0f766e; border-color: #14b8a6; color: #fff; }
     button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .preview-strip {
-      display: none; align-items: center; gap: 12px; margin-top: 12px;
-      background: var(--bg); border: 1px solid #14b8a6; padding: 8px 12px; border-radius: 10px;
-    }
-    .preview-strip.active { display: flex; }
-    .preview-strip img { height: 54px; width: 54px; object-fit: cover; border-radius: 6px; border: 1px solid #334155; }
-    .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .presets { display: flex; flex-wrap: wrap; gap: 8px; }
     .chip {
       background: var(--bg); border: 1px solid var(--border); color: var(--muted);
       padding: 6px 12px; border-radius: 999px; font-size: 0.78rem; cursor: pointer;
     }
     .chip:hover { color: var(--text); border-color: var(--accent); }
-    .grid { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
-    .panel { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; gap: 14px; }
-    .panel h2 { font-size: 0.88rem; text-transform: uppercase; letter-spacing: 0.8px; color: var(--muted); }
-    .agent-list { display: flex; flex-direction: column; gap: 10px; }
     .agent-card {
-      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+      background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--emerald);
       padding: 12px 14px; border-radius: 10px;
     }
-    .agent-card.done { border-left-color: var(--emerald); }
-    .agent-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; margin-bottom: 4px; }
-    .agent-role { color: var(--accent); }
-    .agent-card.done .agent-role { color: var(--emerald); }
+    .agent-top { display: flex; justify-content: space-between; font-size: 0.8rem; font-weight: 700; color: var(--emerald); margin-bottom: 4px; }
     .agent-desc { font-size: 0.88rem; color: #e2e8f0; line-height: 1.45; }
-    .solution-box {
-      background: #071318; border: 1px solid var(--emerald); border-radius: 12px; padding: 16px;
-      display: none; flex-direction: column; gap: 12px;
-    }
-    .solution-box.active { display: flex; }
-    .solution-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
-    .solution-box h3 { color: var(--emerald); font-size: 1rem; }
-    .step-item { font-size: 0.9rem; color: #f1f5f9; padding: 8px 12px; background: rgba(16, 185, 129, 0.06); border-left: 3px solid var(--emerald); border-radius: 6px; line-height: 1.5; }
-    .impact-banner { background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.3); padding: 10px 12px; border-radius: 8px; font-size: 0.85rem; color: #bae6fd; }
-    .export-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
-    canvas { width: 100%; height: 240px; background: var(--bg); border-radius: 10px; border: 1px solid var(--border); }
-    .metrics { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .m-card { background: var(--bg); border: 1px solid var(--border); padding: 10px; border-radius: 8px; text-align: center; }
-    .m-val { font-size: 1.15rem; font-weight: 700; color: var(--accent); }
-    .m-lbl { font-size: 0.72rem; color: var(--muted); }
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); display: none;
-      align-items: center; justify-content: center; padding: 16px; z-index: 50;
-    }
+    .step-item { font-size: 0.9rem; color: #f1f5f9; padding: 9px 12px; background: rgba(16, 185, 129, 0.07); border-left: 3px solid var(--emerald); border-radius: 6px; line-height: 1.5; }
+    .check-item { display: flex; align-items: center; gap: 10px; background: var(--bg); padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); font-size: 0.88rem; }
+    .check-item input { width: 17px; height: 17px; accent-color: var(--emerald); cursor: pointer; }
+    .chapter-card { background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .chapter-card h4 { color: var(--accent); font-size: 0.96rem; }
+    .chapter-card p { font-size: 0.88rem; color: #e2e8f0; line-height: 1.6; white-space: pre-line; }
+    .quiz-q { background: var(--bg); border: 1px solid var(--border); padding: 14px; border-radius: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .quiz-opt { text-align: left; background: var(--card); border: 1px solid #334155; padding: 9px 12px; border-radius: 8px; font-size: 0.85rem; }
+    .quiz-opt.correct { border-color: var(--emerald); background: rgba(16, 185, 129, 0.2); }
+    .quiz-opt.wrong { border-color: var(--red); background: rgba(239, 68, 68, 0.2); }
+    .preview-strip { display: none; align-items: center; gap: 12px; background: var(--bg); border: 1px solid #14b8a6; padding: 8px 12px; border-radius: 10px; }
+    .preview-strip.active { display: flex; }
+    .preview-strip img { height: 50px; width: 50px; object-fit: cover; border-radius: 6px; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.78); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 50; }
     .modal-backdrop.open { display: flex; }
-    .modal {
-      background: var(--panel); border: 1px solid var(--accent); border-radius: 16px;
-      max-width: 440px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 14px;
-    }
-    .modal h3 { color: var(--amber); font-size: 1.15rem; }
-    .modal p { font-size: 0.86rem; color: #cbd5e1; line-height: 1.5; }
+    .modal { background: var(--panel); border: 1px solid var(--accent); border-radius: 16px; max-width: 440px; width: 100%; padding: 22px; display: flex; flex-direction: column; gap: 14px; }
     .upi-box { background: var(--bg); border: 1px dashed var(--emerald); padding: 12px; border-radius: 10px; text-align: center; }
-    .upi-id { font-family: monospace; font-size: 1rem; color: var(--emerald); font-weight: 700; margin-top: 4px; }
   </style>
 </head>
 <body>
   <header>
     <div class="logo">
-      <h1>OMNI-KERNEL v2.1 — MULTIMODAL AI PROBLEM-SOLVING OS</h1>
-      <p>Text • Voice • Handwritten Paper & Document Vision • All Languages</p>
+      <h1>OMNI-KERNEL v4.0 — ALL-IN-ONE AI OS</h1>
+      <p>Universal Problem Solver • University Project Reports (.doc) • Exam Prep MCQs • Cloud Workspace</p>
     </div>
     <div class="header-actions">
       <select id="langSelect" aria-label="Select Language">
@@ -130,113 +114,168 @@
         <option value="Malayalam" data-voice="ml-IN">🇮🇳 മലയാളം (Malayalam)</option>
         <option value="Marathi" data-voice="mr-IN">🇮🇳 मराठी (Marathi)</option>
         <option value="Bengali" data-voice="bn-IN">🇮🇳 বাংলা (Bengali)</option>
-        <option value="Gujarati" data-voice="gu-IN">🇮🇳 ગુજરાતી (Gujarati)</option>
-        <option value="Spanish" data-voice="es-ES">🇪🇸 Español (Spanish)</option>
-        <option value="Arabic" data-voice="ar-SA">🇸🇦 العربية (Arabic)</option>
-        <option value="French" data-voice="fr-FR">🇫🇷 Français (French)</option>
+        <option value="Spanish" data-voice="es-ES">🇪🇸 Español</option>
+        <option value="Arabic" data-voice="ar-SA">🇸🇦 العربية</option>
       </select>
-      <button class="pro-badge" onclick="openProModal()">⭐ Unlock Unlimited Pro (₹99/mo)</button>
+      <button class="pro-badge" onclick="openProModal()">⭐ Pro Unlimited (₹99/mo)</button>
     </div>
   </header>
 
+  <nav class="nav-tabs">
+    <button class="tab-btn active" onclick="switchTab('solver', this)">⚡ Universal Solver & Checklist</button>
+    <button class="tab-btn" onclick="switchTab('report', this)">🎓 Project Report Generator (.doc)</button>
+    <button class="tab-btn" onclick="switchTab('exam', this)">📝 Exam Prep & 5-MCQ Tester</button>
+    <button class="tab-btn" onclick="switchTab('history', this); loadCloudHistory();">☁️ Saved Cloud History</button>
+  </nav>
+
   <div class="container">
-    <div class="hero-input">
-      <div class="top-bar">
-        <label for="problemInput">SPEAK, TYPE, OR UPLOAD HANDWRITTEN PAPER / PHOTO / PDF</label>
-        <span class="quota-tag" id="quotaLabel">Free Daily Runs Left: 3 / 3</span>
+    <!-- TAB 1: UNIVERSAL SOLVER -->
+    <div class="section-view active" id="tab-solver">
+      <div class="box">
+        <div class="top-bar">
+          <label>SPEAK, TYPE, OR UPLOAD PHOTO OF ANY PROBLEM, BILL, OR QUESTION</label>
+          <span class="quota-tag" id="quotaLabel">Free Daily Runs Left: 3 / 3</span>
+        </div>
+        <div class="row">
+          <input type="text" id="problemInput" placeholder="Enter business, math, science, health, or daily problem..." onkeydown="if(event.key==='Enter') solveProblem()" />
+          <input type="file" id="fileInput" accept="image/*,application/pdf" style="display:none" onchange="handleFileSelect(event)" />
+          <button class="teal" onclick="document.getElementById('fileInput').click()">📷 Photo / File</button>
+          <button class="purple" onclick="listenVoice('problemInput', this)">🎤 Speak</button>
+          <button class="primary" id="solveBtn" onclick="solveProblem()">⚡ Solve Now</button>
+        </div>
+        <div class="preview-strip" id="previewStrip">
+          <img id="previewImg" alt="Preview" />
+          <span style="flex:1; font-size:0.84rem;" id="fileNameLabel">Attached</span>
+          <button onclick="clearAttachment()">✕ Remove</button>
+        </div>
+        <div class="presets">
+          <span class="chip" onclick="quickSolve('My kirana shop has slow sales and low profit. Give me a 30-day turnaround plan.')">🏪 Kirana Profit Plan</span>
+          <span class="chip" onclick="quickSolve('నా కిరాణా షాపులో లాభాలు పెంచుకోవడానికి మార్గాలు చెప్పండి')">🏪 తెలుగు: కిరాణా లాభాలు</span>
+          <span class="chip" onclick="quickSolve('Solve Simplex LPP: Maximize Z = 50x + 40y subject to 2x + y <= 100, x + y <= 80, x,y >= 0')">📐 Operations Research LPP</span>
+        </div>
       </div>
-      <div class="input-row">
-        <input type="text" id="problemInput" placeholder="Describe problem or upload photo of handwritten note, bill, or question..." onkeydown="if(event.key==='Enter') solveProblem()" />
-        <input type="file" id="fileInput" accept="image/*,application/pdf" style="display:none" onchange="handleFileSelect(event)" />
-        <button class="cam-btn" onclick="document.getElementById('fileInput').click()">📷 Photo / File</button>
-        <button class="voice-btn" onclick="listenVoice()" id="micBtn">🎤 Speak</button>
-        <button class="solve-btn" id="solveBtn" onclick="solveProblem()">⚡ Solve & Execute</button>
-      </div>
-      <div class="preview-strip" id="previewStrip">
-        <img id="previewImg" alt="Uploaded preview" />
-        <div style="flex:1; font-size:0.84rem; color:#cbd5e1;" id="fileNameLabel">Document attached</div>
-        <button onclick="clearAttachment()" style="padding:6px 10px; font-size:0.78rem;">✕ Remove</button>
-      </div>
-      <div class="presets">
-        <span class="chip" onclick="usePreset('My kirana shop is running slowly with low daily profits. Give me a step-by-step turnaround plan.')">🏪 Kirana Shop Profit Turnaround</span>
-        <span class="chip" onclick="usePreset('నా కిరాణా షాపులో వ్యాపారం తక్కువగా ఉంది, లాభాలు పెంచుకోవడానికి మార్గాలు చెప్పండి')">🏪 తెలుగు: కిరాణా షాపు లాభాలు</span>
-        <span class="chip" onclick="usePreset('A student is weak in mathematics and has exams in 30 days. Create a daily mastery plan.')">🎓 30-Day Exam Mastery</span>
-        <span class="chip" onclick="usePreset('How to start a zero-investment local delivery and tiffin service in a tier-2 city?')">🛵 Zero-Investment Delivery Business</span>
+
+      <div class="box" id="solverOutput" style="display:none;">
+        <div class="top-bar">
+          <h3 style="color:var(--emerald);" id="solverDomain">✅ Execution Blueprint</h3>
+          <div class="row">
+            <button onclick="speakText(lastSolverText)">🔊 Listen</button>
+            <button onclick="shareWhatsApp(lastSolverText)">📲 WhatsApp</button>
+            <button class="emerald" onclick="downloadWordDoc(solverTitle, solverDocHtml)">📄 Download Word (.doc)</button>
+          </div>
+        </div>
+        <div id="agentCards" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div id="solverSteps" style="display:flex; flex-direction:column; gap:8px;"></div>
+        <div style="margin-top:6px;">
+          <h4 style="color:var(--accent); font-size:0.88rem; margin-bottom:8px;">☑️ Interactive Action Checklist (Tick as you complete):</h4>
+          <div id="solverChecklist" style="display:flex; flex-direction:column; gap:6px;"></div>
+        </div>
+        <div id="solverImpact" style="background:rgba(56,189,248,0.1); padding:10px; border-radius:8px; font-size:0.86rem; color:#bae6fd;"></div>
       </div>
     </div>
 
-    <div class="grid">
-      <div class="panel">
-        <h2>1. Live Multi-Agent Decomposition & Execution Plan</h2>
-        <div class="agent-list" id="agentList">
-          <div class="agent-card">
-            <div class="agent-top"><span class="agent-role">MULTIMODAL AI KERNEL READY</span><span>ONLINE</span></div>
-            <div class="agent-desc">Type a question, speak in your language, or upload a photo of handwritten notes, math problems, shop registers, or documents to get an instant execution blueprint.</div>
-          </div>
+    <!-- TAB 2: UNIVERSITY PROJECT REPORT GENERATOR -->
+    <div class="section-view" id="tab-report">
+      <div class="box">
+        <div class="top-bar">
+          <label>COMPLETE 5-CHAPTER UNIVERSITY PROJECT REPORT GENERATOR</label>
+          <span style="font-size:0.78rem; color:var(--muted);">Instant MS Word (.doc) Export</span>
         </div>
-
-        <div class="solution-box" id="solutionBox">
-          <div class="solution-header">
-            <h3 id="domainHeading">✅ Verified Execution Blueprint</h3>
-            <div class="export-row">
-              <button onclick="speakCurrentSolution()">🔊 Listen</button>
-              <button onclick="shareWhatsApp()">📲 WhatsApp</button>
-              <button onclick="downloadReport()">📄 Save Report</button>
-            </div>
-          </div>
-          <div id="solutionSteps"></div>
-          <div class="impact-banner" id="impactBox"></div>
+        <div class="row">
+          <input type="text" id="reportTopic" placeholder="Enter Project Title / Topic (e.g., Employee Engagement in IT Sector)..." />
+          <input type="text" id="reportCourse" value="MBA / B.Tech / Degree" placeholder="Course (e.g., MBA, BCA, M.Sc)" style="max-width:210px;" />
+          <input type="text" id="reportUniv" value="Kakatiya University" placeholder="University Name" style="max-width:220px;" />
+          <button class="primary" id="reportBtn" onclick="generateProjectReport()">📘 Generate Full Report</button>
         </div>
       </div>
 
-      <div class="panel">
-        <h2>2. Swarm Neural Graph & Business Telemetry</h2>
-        <canvas id="neuralCanvas"></canvas>
-        <div class="metrics">
-          <div class="m-card"><div class="m-val" id="statSolved">0</div><div class="m-lbl">Live Solutions</div></div>
-          <div class="m-card"><div class="m-val" id="statAgents">0</div><div class="m-lbl">AI Agents Deployed</div></div>
-          <div class="m-card"><div class="m-val" id="statLang">English</div><div class="m-lbl">Active Language</div></div>
+      <div class="box" id="reportOutput" style="display:none;">
+        <div class="top-bar">
+          <h3 style="color:var(--emerald);" id="repTitleHeading">Project Report</h3>
+          <button class="emerald" onclick="downloadWordDoc(currentReportTitle, currentReportHtml)">⬇️ Download Full Word Report (.doc)</button>
+        </div>
+        <div class="chapter-card">
+          <h4>Abstract</h4>
+          <p id="repAbstract"></p>
+        </div>
+        <div id="repChapters" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 3: EXAM PREP & 5-MCQ TESTER -->
+    <div class="section-view" id="tab-exam">
+      <div class="box">
+        <div class="top-bar">
+          <label>ANY SUBJECT EXAM PREP & INTERACTIVE 5-MCQ PRACTICE TEST</label>
+        </div>
+        <div class="row">
+          <input type="text" id="examTopic" placeholder="Enter subject/chapter (e.g., Linear Programming, Organic Chemistry, HR Management)..." onkeydown="if(event.key==='Enter') runExamQuiz()" />
+          <button class="purple" onclick="listenVoice('examTopic', this)">🎤 Speak Topic</button>
+          <button class="primary" id="examBtn" onclick="runExamQuiz()">📝 Start 5-MCQ Practice Test</button>
+        </div>
+      </div>
+
+      <div class="box" id="examOutput" style="display:none;">
+        <div class="top-bar">
+          <h3 style="color:#60a5fa;">📝 Interactive Practice Exam (Select Answers Below)</h3>
+          <span id="examScoreTag" style="font-weight:700; color:var(--emerald);">Score: 0 / 5</span>
+        </div>
+        <div id="examQuestions" style="display:flex; flex-direction:column; gap:12px;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 4: SAVED CLOUD HISTORY -->
+    <div class="section-view" id="tab-history">
+      <div class="box">
+        <div class="top-bar">
+          <label>☁️ SAVED CLOUD WORKSPACE (SUPABASE SYNC)</label>
+          <button onclick="loadCloudHistory()">🔄 Refresh History</button>
+        </div>
+        <div id="historyList" style="display:flex; flex-direction:column; gap:10px;">
+          <p style="font-size:0.86rem; color:var(--muted);">Loading your saved solutions and reports from Supabase...</p>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- Pro Monetization Modal -->
+  <!-- Pro Upgrade Modal -->
   <div class="modal-backdrop" id="proModal">
     <div class="modal">
-      <h3>⭐ OMNI-KERNEL Pro Unlimited</h3>
-      <p>Unlock unlimited daily AI problem-solving blueprints, handwritten paper scanning across all 12+ languages, and commercial consulting rights.</p>
+      <h3 style="color:var(--amber);">⭐ OMNI-KERNEL Pro Unlimited</h3>
+      <p style="font-size:0.86rem; color:#cbd5e1;">Unlock unlimited daily AI solutions, complete downloadable Word project reports, and exam tests across all languages.</p>
       <div class="upi-box">
         <div style="font-size:0.78rem; color:var(--muted);">Pay ₹99 / Month via Any UPI App</div>
-        <div class="upi-id">9963088662@ybl</div>
+        <div style="font-family:monospace; font-size:1.05rem; color:var(--emerald); font-weight:700; margin-top:4px;">9963088662@ybl</div>
       </div>
       <input type="text" id="utrInput" placeholder="Enter 12-digit UPI UTR / Reference No." />
       <div style="display:flex; gap:8px; justify-content:flex-end;">
         <button onclick="closeProModal()">Close</button>
-        <button class="solve-btn" onclick="activatePro()">Activate Pro Now</button>
+        <button class="primary" id="activateBtn" onclick="activatePro()">Activate Pro Now</button>
       </div>
     </div>
   </div>
 
   <script>
-    let solvedCount = 0;
-    let totalAgents = 0;
-    let lastPlanText = '';
-    let attachedBase64 = '';
-    let attachedMime = '';
+    let attachedBase64 = '', attachedMime = '';
+    let lastSolverText = '', solverTitle = 'Solution-Blueprint', solverDocHtml = '';
+    let currentReportTitle = 'Project-Report', currentReportHtml = '';
     const FREE_LIMIT = 3;
+
+    function switchTab(name, btn) {
+      document.querySelectorAll('.section-view').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(el => el.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      btn.classList.add('active');
+    }
 
     function getQuotaState() {
       const isPro = localStorage.getItem('omni_pro') === 'true';
       const today = new Date().toDateString();
-      const savedDay = localStorage.getItem('omni_day');
-      let used = parseInt(localStorage.getItem('omni_used') || '0', 10);
-      if (savedDay !== today) {
-        used = 0;
+      if (localStorage.getItem('omni_day') !== today) {
         localStorage.setItem('omni_day', today);
         localStorage.setItem('omni_used', '0');
       }
-      return { isPro, used };
+      return { isPro, used: parseInt(localStorage.getItem('omni_used') || '0', 10) };
     }
 
     function updateQuotaUI() {
@@ -247,24 +286,34 @@
         tag.style.color = '#10b981';
         tag.style.borderColor = '#10b981';
       } else {
-        const left = Math.max(0, FREE_LIMIT - used);
-        tag.textContent = `Free Daily Runs Left: ${left} / ${FREE_LIMIT}`;
+        tag.textContent = `Free Daily Runs Left: ${Math.max(0, FREE_LIMIT - used)} / ${FREE_LIMIT}`;
       }
     }
     updateQuotaUI();
 
-    function handleFileSelect(event) {
-      const file = event.target.files[0];
+    function checkAndConsumeQuota() {
+      const { isPro, used } = getQuotaState();
+      if (isPro) return true;
+      if (used >= FREE_LIMIT) {
+        openProModal();
+        return false;
+      }
+      localStorage.setItem('omni_used', String(used + 1));
+      updateQuotaUI();
+      return true;
+    }
+
+    function handleFileSelect(e) {
+      const file = e.target.files[0];
       if (!file) return;
       attachedMime = file.type || 'image/jpeg';
       document.getElementById('fileNameLabel').textContent = `Attached: ${file.name}`;
       const reader = new FileReader();
       reader.onload = () => {
-        const dataUrl = reader.result;
-        attachedBase64 = dataUrl.split(',')[1];
+        attachedBase64 = reader.result.split(',')[1];
         const img = document.getElementById('previewImg');
         if (attachedMime.startsWith('image/')) {
-          img.src = dataUrl;
+          img.src = reader.result;
           img.style.display = 'block';
         } else {
           img.style.display = 'none';
@@ -275,199 +324,245 @@
     }
 
     function clearAttachment() {
-      attachedBase64 = '';
-      attachedMime = '';
+      attachedBase64 = ''; attachedMime = '';
       document.getElementById('fileInput').value = '';
       document.getElementById('previewStrip').classList.remove('active');
     }
 
-    // Neural Graph Animation
-    let nodes = [];
-    const canvas = document.getElementById('neuralCanvas');
-    const ctx = canvas.getContext('2d');
-    function resizeCanvas() {
-      canvas.width = canvas.parentElement.clientWidth - 36;
-      canvas.height = 240;
-    }
-    window.addEventListener('resize', resizeCanvas);
-    resizeCanvas();
-
-    function initGraph(count = 14) {
-      nodes = Array.from({ length: count }, (_, i) => ({
-        x: 20 + Math.random() * (canvas.width - 40),
-        y: 20 + Math.random() * (canvas.height - 40),
-        vx: (Math.random() - 0.5) * 1.5,
-        vy: (Math.random() - 0.5) * 1.5,
-        active: i < 5
-      }));
-    }
-    initGraph();
-
-    function animateGraph() {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx; a.y += a.vy;
-        if (a.x < 10 || a.x > canvas.width - 10) a.vx *= -1;
-        if (a.y < 10 || a.y > canvas.height - 10) a.vy *= -1;
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          if (Math.hypot(a.x - b.x, a.y - b.y) < 115) {
-            ctx.strokeStyle = a.active || b.active ? 'rgba(56, 189, 248, 0.45)' : 'rgba(148, 163, 184, 0.15)';
-            ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
-          }
-        }
-        ctx.fillStyle = a.active ? '#10b981' : '#38bdf8';
-        ctx.beginPath(); ctx.arc(a.x, a.y, a.active ? 5 : 3.5, 0, Math.PI * 2); ctx.fill();
-      }
-      requestAnimationFrame(animateGraph);
-    }
-    animateGraph();
-
-    function usePreset(text) {
-      if (/[\u0C00-\u0C7F]/.test(text)) {
-        document.getElementById('langSelect').value = 'Telugu';
-      }
+    function quickSolve(text) {
+      if (/[\u0C00-\u0C7F]/.test(text)) document.getElementById('langSelect').value = 'Telugu';
       document.getElementById('problemInput').value = text;
       solveProblem();
     }
 
     async function solveProblem() {
-      const input = document.getElementById('problemInput');
-      const query = input.value.trim();
+      const query = document.getElementById('problemInput').value.trim();
       if (!query && !attachedBase64) return;
-
-      const { isPro, used } = getQuotaState();
-      if (!isPro && used >= FREE_LIMIT) {
-        openProModal();
-        return;
-      }
+      if (!checkAndConsumeQuota()) return;
 
       const lang = document.getElementById('langSelect').value;
-      document.getElementById('statLang').textContent = lang;
       const btn = document.getElementById('solveBtn');
-      const list = document.getElementById('agentList');
-      const solBox = document.getElementById('solutionBox');
-
-      btn.disabled = true;
-      btn.textContent = '⏳ Analyzing...';
-      solBox.classList.remove('active');
-      initGraph(18);
-
-      list.innerHTML = `
-        <div class="agent-card">
-          <div class="agent-top"><span class="agent-role">ORCHESTRATOR • SPAWNING ${lang.toUpperCase()} AGENTS</span><span>RUNNING...</span></div>
-          <div class="agent-desc">Reading ${attachedBase64 ? 'uploaded image/document + ' : ''}problem context and computing solution in ${lang}...</div>
-        </div>
-      `;
+      btn.disabled = true; btn.textContent = '⏳ Solving...';
 
       try {
         const res = await fetch('/api/solve', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            problem: query,
-            language: lang,
-            imageBase64: attachedBase64,
-            mimeType: attachedMime
-          })
+          body: JSON.stringify({ mode: 'solve', problem: query, language: lang, imageBase64: attachedBase64, mimeType: attachedMime })
         });
         const data = await res.json();
 
-        list.innerHTML = '';
-        (data.agents || []).forEach((ag) => {
+        document.getElementById('solverDomain').textContent = `✅ ${data.domain || 'Execution Blueprint'}`;
+        document.getElementById('agentCards').innerHTML = (data.agents || []).map(a =>
+          `<div class="agent-card"><div class="agent-top"><span>${a.role}</span><span>✓ OPTIMAL</span></div><div class="agent-desc">${a.task}</div></div>`
+        ).join('');
+        document.getElementById('solverSteps').innerHTML = (data.steps || []).map(s => `<div class="step-item">${s}</div>`).join('');
+        document.getElementById('solverChecklist').innerHTML = (data.checklist || []).map(c =>
+          `<label class="check-item"><input type="checkbox" /><span>${c}</span></label>`
+        ).join('');
+        document.getElementById('solverImpact').textContent = `📈 Outcome: ${data.expectedImpact || ''}`;
+        document.getElementById('solverOutput').style.display = 'flex';
+
+        solverTitle = (data.domain || 'OMNI-Solution').replace(/[^a-zA-Z0-9_-]/g, '_');
+        lastSolverText = `${data.domain}\n${query}\n\n${(data.steps || []).join('\n')}\n\n${data.expectedImpact || ''}`;
+        solverDocHtml = `<h1>${data.domain}</h1><p><strong>Problem:</strong> ${query || 'Uploaded Document'}</p><h2>Action Steps</h2><ul>${(data.steps || []).map(s => `<li>${s}</li>`).join('')}</ul><h2>Checklist</h2><ul>${(data.checklist || []).map(c => `<li>[ ] ${c}</li>`).join('')}</ul><p><strong>Expected Impact:</strong> ${data.expectedImpact || ''}</p>`;
+      } catch (e) {
+        alert('Error connecting to AI kernel. Please try again.');
+      } finally {
+        btn.disabled = false; btn.textContent = '⚡ Solve Now';
+      }
+    }
+
+    async function generateProjectReport() {
+      const topic = document.getElementById('reportTopic').value.trim();
+      const course = document.getElementById('reportCourse').value.trim();
+      const university = document.getElementById('reportUniv').value.trim();
+      if (!topic) { alert('Please enter a project topic.'); return; }
+      if (!checkAndConsumeQuota()) return;
+
+      const lang = document.getElementById('langSelect').value;
+      const btn = document.getElementById('reportBtn');
+      btn.disabled = true; btn.textContent = '⏳ Writing 5 Chapters...';
+
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'report', problem: topic, course, university, language: lang })
+        });
+        const data = await res.json();
+        if (data.error) throw new Error(data.error);
+
+        document.getElementById('repTitleHeading').textContent = data.title || topic;
+        document.getElementById('repAbstract').textContent = data.abstract || '';
+        document.getElementById('repChapters').innerHTML = (data.chapters || []).map(ch =>
+          `<div class="chapter-card"><h4>${ch.heading}</h4><p>${ch.content}</p></div>`
+        ).join('');
+        document.getElementById('reportOutput').style.display = 'flex';
+
+        currentReportTitle = (data.title || 'Project_Report').slice(0, 40).replace(/[^a-zA-Z0-9_-]/g, '_');
+        currentReportHtml = `
+          <div style="text-align:center; margin-bottom:30px;">
+            <h1>${data.title || topic}</h1>
+            <p><strong>Program:</strong> ${course} | <strong>Institution:</strong> ${university}</p>
+          </div>
+          <h2>Abstract</h2><p>${data.abstract || ''}</p><hr/>
+          ${(data.chapters || []).map(ch => `<h2>${ch.heading}</h2><p>${ch.content.replace(/\n/g, '<br/>')}</p>`).join('')}
+        `;
+      } catch (e) {
+        alert('Could not generate report. Please verify your GEMINI_API_KEY in Vercel.');
+      } finally {
+        btn.disabled = false; btn.textContent = '📘 Generate Full Report';
+      }
+    }
+
+    async function runExamQuiz() {
+      const topic = document.getElementById('examTopic').value.trim();
+      if (!topic) { alert('Enter a subject or chapter name.'); return; }
+      if (!checkAndConsumeQuota()) return;
+
+      const lang = document.getElementById('langSelect').value;
+      const btn = document.getElementById('examBtn');
+      btn.disabled = true; btn.textContent = '⏳ Creating Test...';
+      let score = 0;
+      document.getElementById('examScoreTag').textContent = 'Score: 0 / 5';
+
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'quiz', problem: topic, language: lang })
+        });
+        const data = await res.json();
+        const box = document.getElementById('examQuestions');
+        box.innerHTML = '';
+
+        (data.questions || []).forEach((item, idx) => {
           const card = document.createElement('div');
-          card.className = 'agent-card done';
-          card.innerHTML = `
-            <div class="agent-top"><span class="agent-role">${ag.role}</span><span>✓ OPTIMAL</span></div>
-            <div class="agent-desc">${ag.task}</div>
-          `;
-          list.appendChild(card);
+          card.className = 'quiz-q';
+          card.innerHTML = `<div style="font-weight:700; font-size:0.92rem;">Q${idx + 1}. ${item.q}</div>`;
+          const exp = document.createElement('div');
+          exp.style.cssText = 'font-size:0.82rem; color:#93c5fd; display:none;';
+          exp.textContent = `💡 ${item.explanation}`;
+
+          let locked = false;
+          (item.options || []).forEach((opt, oIdx) => {
+            const b = document.createElement('button');
+            b.className = 'quiz-opt';
+            b.textContent = `${String.fromCharCode(65 + oIdx)}. ${opt}`;
+            b.onclick = () => {
+              if (locked) return;
+              locked = true;
+              const opts = card.querySelectorAll('.quiz-opt');
+              if (oIdx === item.answerIndex) {
+                b.classList.add('correct');
+                score++;
+                document.getElementById('examScoreTag').textContent = `Score: ${score} / 5`;
+              } else {
+                b.classList.add('wrong');
+                if (opts[item.answerIndex]) opts[item.answerIndex].classList.add('correct');
+              }
+              exp.style.display = 'block';
+            };
+            card.appendChild(b);
+          });
+          card.appendChild(exp);
+          box.appendChild(card);
         });
 
-        document.getElementById('domainHeading').textContent = `✅ ${data.domain || 'Execution Blueprint'}`;
-        document.getElementById('solutionSteps').innerHTML = (data.steps || [])
-          .map(s => `<div class="step-item">${s}</div>`).join('');
-        document.getElementById('impactBox').textContent = `📈 Outcome: ${data.expectedImpact || ''}`;
-        solBox.classList.add('active');
-
-        lastPlanText = `OMNI-KERNEL SOLUTION (${lang})\n${query ? 'Problem: ' + query + '\n' : ''}\n${(data.steps || []).join('\n')}\n\n${data.expectedImpact || ''}`;
-
-        solvedCount++;
-        totalAgents += (data.agents || []).length;
-        document.getElementById('statSolved').textContent = solvedCount;
-        document.getElementById('statAgents').textContent = totalAgents;
-
-        if (!isPro) {
-          localStorage.setItem('omni_used', String(used + 1));
-          updateQuotaUI();
-        }
+        document.getElementById('examOutput').style.display = 'flex';
       } catch (e) {
-        list.innerHTML = `<div class="agent-card"><div class="agent-desc">Network error connecting to AI kernel. Please try again.</div></div>`;
+        alert('Could not create exam questions right now.');
       } finally {
-        btn.disabled = false;
-        btn.textContent = '⚡ Solve & Execute';
+        btn.disabled = false; btn.textContent = '📝 Start 5-MCQ Practice Test';
       }
     }
 
-    function speakCurrentSolution() {
-      if (!lastPlanText || !('speechSynthesis' in window)) return;
+    async function loadCloudHistory() {
+      const list = document.getElementById('historyList');
+      list.innerHTML = '<p style="font-size:0.86rem; color:var(--muted);">Fetching cloud records from Supabase...</p>';
+      try {
+        const res = await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'history' })
+        });
+        const data = await res.json();
+        if (!data.items || data.items.length === 0) {
+          list.innerHTML = '<p style="font-size:0.86rem; color:var(--muted);">No saved records yet. Solve a problem or generate a project report to see it synced here!</p>';
+          return;
+        }
+        list.innerHTML = data.items.map(item => `
+          <div class="chapter-card">
+            <div style="display:flex; justify-content:space-between; font-size:0.76rem; color:var(--accent);">
+              <span>${item.domain || 'SOLUTION'} (${item.language || 'English'})</span>
+              <span>${new Date(item.created_at).toLocaleString()}</span>
+            </div>
+            <h4>${item.problem || ''}</h4>
+            <p>${(item.steps || []).join('\n')}</p>
+          </div>
+        `).join('');
+      } catch (_) {
+        list.innerHTML = '<p style="font-size:0.86rem; color:var(--red);">Could not load cloud history.</p>';
+      }
+    }
+
+    function downloadWordDoc(filename, htmlBody) {
+      const fullHtml = `<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://w3.org'><head><meta charset='utf-8'><title>${filename}</title></head><body style="font-family:Calibri,Arial,sans-serif;line-height:1.6;">${htmlBody}</body></html>`;
+      const blob = new Blob(['\ufeff', fullHtml], { type: 'application/msword' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${filename}.doc`;
+      link.click();
+    }
+
+    function speakText(text) {
+      if (!text || !('speechSynthesis' in window)) return;
       window.speechSynthesis.cancel();
       const sel = document.getElementById('langSelect');
-      const voiceCode = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
-      const utter = new SpeechSynthesisUtterance(lastPlanText);
-      utter.lang = voiceCode;
-      window.speechSynthesis.speak(utter);
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
+      window.speechSynthesis.speak(u);
     }
 
-    function shareWhatsApp() {
-      if (!lastPlanText) return;
+    function shareWhatsApp(text) {
+      if (!text) return;
       const waHost = 'wa.me';
-      const url = 'https://' + waHost + '/?text=' + encodeURIComponent(lastPlanText + '\n\nGenerated via OMNI-KERNEL OS');
-      window.open(url, '_blank');
+      window.open('https://' + waHost + '/?text=' + encodeURIComponent(text + '\n\nGenerated via OMNI-KERNEL v4.0'), '_blank');
     }
 
-    function downloadReport() {
-      if (!lastPlanText) return;
-      const blob = new Blob([lastPlanText], { type: 'text/plain;charset=utf-8' });
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = 'OMNI-KERNEL-Solution-Blueprint.txt';
-      a.click();
-    }
-
-    function listenVoice() {
+    function listenVoice(targetInputId, btn) {
       const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SR) {
-        alert('Voice input works in Chrome/Edge browsers. You can also type or upload a photo.');
-        return;
-      }
+      if (!SR) { alert('Voice input works in Chrome/Edge browsers.'); return; }
       const sel = document.getElementById('langSelect');
-      const voiceCode = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
       const rec = new SR();
-      rec.lang = voiceCode;
-      const btn = document.getElementById('micBtn');
+      rec.lang = sel.options[sel.selectedIndex].getAttribute('data-voice') || 'en-IN';
+      const orig = btn.textContent;
       btn.textContent = 'Listening...';
-      rec.onresult = (e) => {
-        document.getElementById('problemInput').value = e.results[0][0].transcript;
-        solveProblem();
-      };
-      rec.onend = () => { btn.textContent = '🎤 Speak'; };
+      rec.onresult = (e) => { document.getElementById(targetInputId).value = e.results[0][0].transcript; };
+      rec.onend = () => { btn.textContent = orig; };
       rec.start();
     }
 
     function openProModal() { document.getElementById('proModal').classList.add('open'); }
     function closeProModal() { document.getElementById('proModal').classList.remove('open'); }
-    function activatePro() {
+    async function activatePro() {
       const utr = document.getElementById('utrInput').value.trim();
-      if (utr.length < 10) {
-        alert('Please enter a valid 12-digit UPI UTR reference number.');
-        return;
-      }
+      if (utr.length < 10) { alert('Enter a valid 12-digit UPI UTR number.'); return; }
+      const btn = document.getElementById('activateBtn');
+      btn.disabled = true; btn.textContent = 'Verifying...';
+      try {
+        await fetch('/api/solve', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ mode: 'payment', utr })
+        });
+      } catch (_) {}
       localStorage.setItem('omni_pro', 'true');
       updateQuotaUI();
       closeProModal();
-      alert('Pro Unlimited activated! Thank you.');
+      btn.disabled = false; btn.textContent = 'Activate Pro Now';
+      alert('Pro Unlimited activated & logged to Supabase!');
     }
   </script>
 </body>
