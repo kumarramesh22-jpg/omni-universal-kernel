@@ -1,0 +1,19 @@
+{
+  "name": "OMNI-KERNEL AI OS",
+  "short_name": "OMNI-KERNEL",
+  "description": "All-in-One Universal AI Solver, Project Report Generator & Exam Prep OS",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#050811",
+  "theme_color": "#050811",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "192x192 512x512 any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
